@@ -1,0 +1,1294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NativeForest — Premium Açaí B2B | Export &amp; Private Label</title>
+    <meta name="description" content="NativeForest supplies premium frozen açaí pulp for international B2B distribution. Pure Açaí, Açaí + Guaraná, Açaí + Banana — export-ready, private label available.">
+    <meta property="og:title" content="NativeForest — Premium Açaí B2B Export">
+    <meta property="og:description" content="Real açaí. Zero compromises. B2B export from Brazil to 40+ countries.">
+    <meta property="og:type" content="website">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;700;800&display=swap');
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            margin: 0;
+            overflow-x: hidden;
+            background-color: #3D1440;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(3deg); }
+        }
+        .float-1 { animation: float 6s ease-in-out infinite; }
+        .float-2 { animation: float 8s ease-in-out infinite; animation-delay: 1s; }
+
+        .line-strike {
+            position: relative;
+            display: inline-block;
+        }
+        .line-strike::after {
+            content: '';
+            position: absolute;
+            left: 0; top: 55%;
+            width: 0; height: 4px;
+            background: #3D1440;
+            transition: width 2s cubic-bezier(0.42, 0, 0.58, 1);
+        }
+        .line-strike.active::after { width: 100%; }
+
+        @keyframes fadeSlideRight {
+            from { opacity: 0; transform: translateX(60px); }
+            to   { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes fadeSlideLeft {
+            from { opacity: 0; transform: translateX(-60px) rotate(-10deg); }
+            to   { opacity: 1; transform: translateX(0) rotate(-6deg); }
+        }
+        .model-img   { opacity: 0; }
+        .product-img { opacity: 0; }
+        .model-img.show   { animation: fadeSlideRight 1s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+        .product-img.show { animation: fadeSlideLeft  1s cubic-bezier(0.22, 1, 0.36, 1) 0.2s forwards; }
+
+        /* Marquee */
+        @keyframes marquee {
+            from { transform: translateX(0); }
+            to   { transform: translateX(-50%); }
+        }
+        .marquee-track {
+            display: flex;
+            width: max-content;
+            animation: marquee 22s linear infinite;
+        }
+        .marquee-track:hover { animation-play-state: paused; }
+
+        /* Form underline inputs */
+        .field {
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid rgba(242,232,213,0.2);
+            color: #F2E8D5;
+            padding: 14px 0;
+            width: 100%;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.95rem;
+            transition: border-color 0.3s;
+        }
+        .field::placeholder { color: rgba(242,232,213,0.3); }
+        .field:focus { outline: none; border-bottom-color: #F2E8D5; }
+
+        .field-dark {
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid rgba(61,20,64,0.15);
+            color: #3D1440;
+            padding: 14px 0;
+            width: 100%;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.95rem;
+            transition: border-color 0.3s;
+        }
+        .field-dark::placeholder { color: rgba(61,20,64,0.3); }
+        .field-dark:focus { outline: none; border-bottom-color: #3D1440; }
+
+        /* Fade up on scroll */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s cubic-bezier(0.22,1,0.36,1), transform 0.8s cubic-bezier(0.22,1,0.36,1);
+        }
+        .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+        /* Word slide reveal — overflow:hidden parent, translateY child */
+        .word-slide .word-inner {
+            display: block;
+            transform: translateY(112%);
+            transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .word-slide.visible .word-inner { transform: translateY(0); }
+
+        /* Horizontal line expand */
+        .line-expand {
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .line-expand.visible { transform: scaleX(1); }
+
+        /* Vertical line grow */
+        .line-grow {
+            transform: scaleY(0);
+            transform-origin: top;
+            transition: transform 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;
+        }
+        .line-grow.visible { transform: scaleY(1); }
+
+        /* Fact / B2B card entrance */
+        .fact-card, .b2b-card {
+            opacity: 0;
+            transform: translateY(36px);
+            transition: opacity 0.75s ease, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .fact-card.visible, .b2b-card.visible { opacity: 1; transform: translateY(0); }
+
+        /* Kinetic statement text */
+        .kinetic-line {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 1s ease, transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .kinetic-line.visible { opacity: 1; transform: translateY(0); }
+
+        /* Statement block */
+        .statement-block {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.85s ease, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .statement-block.visible { opacity: 1; transform: translateY(0); }
+
+        /* Reversed marquee (athletic ticker) */
+        @keyframes marquee2 {
+            from { transform: translateX(-50%); }
+            to   { transform: translateX(0); }
+        }
+        .marquee-track-2 {
+            display: flex;
+            width: max-content;
+            animation: marquee2 28s linear infinite;
+        }
+        .marquee-track-2:hover { animation-play-state: paused; }
+
+        /* Slide-in from left reveal */
+        .wipe-reveal {
+            opacity: 0;
+            transform: translateX(-28px);
+            transition: opacity 1.1s ease, transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .wipe-reveal.visible { opacity: 1; transform: translateX(0); }
+
+        /* Market list row */
+        .market-row {
+            opacity: 0;
+            transform: translateY(22px);
+            transition: opacity 0.75s ease, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .market-row.visible { opacity: 1; transform: translateY(0); }
+
+        /* Big oversized ticker */
+        @keyframes big-ticker {
+            from { transform: translateX(0); }
+            to   { transform: translateX(-50%); }
+        }
+        .big-ticker-track {
+            display: flex;
+            width: max-content;
+            animation: big-ticker 48s linear infinite;
+        }
+
+        /* ── MOBILE FIXES (max 767px) ── */
+        @media (max-width: 767px) {
+            .float-1, .float-2 { display: none !important; }
+            .hero-ctas { flex-direction: column; align-items: flex-start; gap: 1rem; }
+            header a[href="#contact"] {
+                padding: 0.5rem 1rem !important;
+                font-size: 0.6rem !important;
+                letter-spacing: 0.1em !important;
+            }
+            #stats-section { max-width: 100% !important; padding-top: 5rem !important; }
+            .model-img { display: none !important; }
+            #showcase-section {
+                height: 52vw !important;
+                min-height: 180px !important;
+            }
+            .product-img {
+                left: 50% !important;
+                top: 50% !important;
+                transform: translate(-50%, -50%) rotate(-6deg) !important;
+                width: 62% !important;
+                min-width: 140px !important;
+            }
+            .perf-grid > div { padding: 1.5rem 1rem !important; }
+            #contact h2 { font-size: clamp(2.5rem, 12vw, 4rem) !important; }
+            .compound-row { flex-direction: column !important; gap: 0.75rem !important; }
+            .compound-row .md\:text-right { text-align: left !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header class="fixed top-0 left-0 w-full px-8 md:px-16 py-6 flex justify-between items-center z-50 text-white" style="background: rgba(61,20,64,0.85); backdrop-filter: blur(12px);">
+        <div>
+            <div class="text-lg font-extrabold tracking-tighter leading-none">NATIVE FOREST</div>
+            <span class="text-[8px] uppercase tracking-[0.35em] opacity-40">nativeforest.com</span>
+        </div>
+        <nav class="hidden md:flex gap-10 text-xs font-medium uppercase tracking-widest opacity-60">
+            <a href="#about" class="hover:opacity-100 transition" data-i18n="nav_about">About</a>
+            <a href="#products" class="hover:opacity-100 transition" data-i18n="nav_products">Products</a>
+            <a href="#b2b" class="hover:opacity-100 transition" data-i18n="nav_b2b">B2B</a>
+            <a href="#contact" class="hover:opacity-100 transition" data-i18n="nav_contact">Contact</a>
+        </nav>
+        <div class="flex items-center gap-4">
+            <!-- Language picker -->
+            <div class="relative" id="lang-picker">
+                <button id="lang-btn" class="flex items-center gap-2 text-white/40 hover:text-white/80 transition-colors py-1">
+                    <span id="lang-flag" class="text-base leading-none">🇺🇸</span>
+                    <svg width="8" height="5" viewBox="0 0 8 5" fill="none" class="opacity-40">
+                        <path d="M1 1l3 3 3-3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+                <div id="lang-menu" class="absolute right-0 top-full mt-3 hidden z-50">
+                    <div class="bg-[#2a0d2e] border border-white/[0.08] rounded-xl overflow-hidden" style="box-shadow:0 20px 40px rgba(0,0,0,0.6);">
+                        <button onclick="setLanguage('en')" class="lang-opt flex items-center gap-3 px-5 py-3 text-white/50 hover:text-white hover:bg-white/[0.05] transition w-full text-left" data-lang="en">
+                            <span class="text-base leading-none">🇺🇸</span>
+                            <span class="text-[9px] uppercase tracking-[0.35em] font-medium">English</span>
+                        </button>
+                        <div class="border-t border-white/[0.05]"></div>
+                        <button onclick="setLanguage('pt')" class="lang-opt flex items-center gap-3 px-5 py-3 text-white/50 hover:text-white hover:bg-white/[0.05] transition w-full text-left" data-lang="pt">
+                            <span class="text-base leading-none">🇧🇷</span>
+                            <span class="text-[9px] uppercase tracking-[0.35em] font-medium">Português</span>
+                        </button>
+                        <div class="border-t border-white/[0.05]"></div>
+                        <button onclick="setLanguage('es')" class="lang-opt flex items-center gap-3 px-5 py-3 text-white/50 hover:text-white hover:bg-white/[0.05] transition w-full text-left" data-lang="es">
+                            <span class="text-base leading-none">🇪🇸</span>
+                            <span class="text-[9px] uppercase tracking-[0.35em] font-medium">Español</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <a href="#contact" class="text-xs font-bold uppercase tracking-widest border border-white/30 px-6 py-3 rounded-full hover:bg-white hover:text-[#3D1440] transition" data-i18n="nav_cta">
+                Partner With Us
+            </a>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="relative min-h-screen flex items-center px-8 md:px-24 bg-[#3D1440] text-white overflow-hidden pt-24">
+        <div class="z-20 max-w-5xl">
+            <p class="text-xs uppercase tracking-[0.4em] text-white/30 mb-10 font-medium" data-i18n="hero_label">B2B · Export · Private Label</p>
+            <h1 class="text-6xl md:text-[8rem] font-extrabold leading-[0.85] tracking-tighter mb-10" data-i18n-html="hero_h1">
+                You can taste<br>it's real fruit.
+            </h1>
+            <p class="text-white/50 text-lg max-w-md font-light mb-12 leading-relaxed" data-i18n="hero_body">
+                We harvest. We freeze. We deliver. Zero compromises between the tree and your business.
+            </p>
+            <div class="hero-ctas flex gap-6 items-center">
+                <a href="#contact" class="px-8 py-4 bg-[#F2E8D5] text-[#3D1440] font-extrabold rounded-full hover:scale-105 transition text-sm tracking-wide" data-i18n="hero_cta">
+                    BECOME A PARTNER
+                </a>
+                <a href="#why" class="text-xs uppercase tracking-widest text-white/40 hover:text-white transition flex items-center gap-2">
+                    <span data-i18n="hero_learn">Learn more</span> <span>↓</span>
+                </a>
+            </div>
+        </div>
+
+        <div class="absolute right-0 top-0 h-full w-full pointer-events-none">
+            <img src="acai.png" class="absolute top-[20%] right-[10%] w-64 md:w-96 float-1 opacity-90" alt="">
+            <img src="acai.png" class="absolute bottom-[20%] right-[35%] w-48 float-2 opacity-70 hidden lg:block" alt="">
+        </div>
+
+        <div class="absolute bottom-0 left-0 w-full leading-[0]">
+            <svg viewBox="0 0 1200 120" preserveAspectRatio="none" class="w-full h-[100px]">
+                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V120H0V46.35C50.75,65.62,114.7,73.06,172,68.45,223.33,64.37,272.77,65.57,321.39,56.44Z" fill="#F2E8D5"></path>
+            </svg>
+        </div>
+    </section>
+
+    <!-- STATS + MODELO (beige) -->
+    <section id="about" class="relative bg-[#F2E8D5] text-[#3D1440] overflow-hidden">
+        <img src="modelo.png" alt="" class="model-img absolute z-10 pointer-events-none"
+             style="bottom:0; right:0; height:80%; width:auto; max-width:45%;">
+
+        <div id="stats-section" class="relative z-20 pt-28 px-8 md:px-24" style="max-width:60%;">
+            <div class="mb-10">
+                <div class="text-[7rem] md:text-[13rem] font-extrabold leading-none tracking-tighter">
+                    <span id="count-down">100</span>%
+                </div>
+                <p class="text-2xl md:text-5xl font-light mt-3">
+                    <span class="line-strike" id="strike-text" data-i18n="stats_strike">preservatives, sugars & essences</span>
+                </p>
+            </div>
+            <div class="mb-12">
+                <div class="text-[7rem] md:text-[13rem] font-extrabold leading-none tracking-tighter">
+                    <span id="count-up">0</span>%
+                </div>
+                <p class="text-2xl md:text-5xl font-light mt-3" data-i18n="stats_real">real fruit</p>
+            </div>
+            <div class="md:ml-16 max-w-xl pb-20">
+                <p class="text-xl md:text-2xl font-bold" data-i18n="stats_bold">We deliver what truly matters:</p>
+                <p class="text-xl md:text-2xl opacity-40 font-light" data-i18n="stats_light">fruit and nothing else.</p>
+            </div>
+        </div>
+
+        <div id="showcase-section" class="relative z-20" style="height:55vh; min-height:350px;">
+            <img src="acai.png" alt="Product" class="product-img absolute drop-shadow-2xl"
+                 style="left:6%; top:50%; transform:translateY(-50%) rotate(-6deg); width:38%; max-width:480px; min-width:200px;">
+        </div>
+
+        <div class="relative z-20 leading-[0]">
+            <svg viewBox="0 0 1200 120" preserveAspectRatio="none" class="w-full h-[90px]">
+                <path d="M985.66,92.83C906.67,72,823.78,31,743.84,14.19c-82.26-17.34-168.06-16.33-250.45.39-57.84,11.73-114,31.07-172,41.86A600.21,600.21,0,0,1,0,27.35V120H1200V95.8C1132.19,118.92,1055.71,111.31,985.66,92.83Z" fill="#3D1440"></path>
+            </svg>
+        </div>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="bg-[#3D1440] py-6 overflow-hidden border-t border-b border-white/5">
+        <div class="marquee-track">
+            <span class="text-xs uppercase tracking-[0.5em] text-white/20 font-medium px-12">100% Natural</span>
+            <span class="text-white/10 px-4">·</span>
+            <span class="text-xs uppercase tracking-[0.5em] text-white/20 font-medium px-12">Export Certified</span>
+            <span class="text-white/10 px-4">·</span>
+            <span class="text-xs uppercase tracking-[0.5em] text-white/20 font-medium px-12">Private Label</span>
+            <span class="text-white/10 px-4">·</span>
+            <span class="text-xs uppercase tracking-[0.5em] text-white/20 font-medium px-12">Zero Preservatives</span>
+            <span class="text-white/10 px-4">·</span>
+            <span class="text-xs uppercase tracking-[0.5em] text-white/20 font-medium px-12">IQF Frozen</span>
+            <span class="text-white/10 px-4">·</span>
+            <span class="text-xs uppercase tracking-[0.5em] text-white/20 font-medium px-12">Worldwide Shipping</span>
+            <span class="text-white/10 px-4">·</span>
+            <span class="text-xs uppercase tracking-[0.5em] text-white/20 font-medium px-12">Cold Chain Guaranteed</span>
+            <span class="text-white/10 px-4">·</span>
+            <!-- duplicated for infinite scroll -->
+            <span class="text-xs uppercase tracking-[0.5em] text-white/20 font-medium px-12">100% Natural</span>
+            <span class="text-white/10 px-4">·</span>
+            <span class="text-xs uppercase tracking-[0.5em] text-white/20 font-medium px-12">Export Certified</span>
+            <span class="text-white/10 px-4">·</span>
+            <span class="text-xs uppercase tracking-[0.5em] text-white/20 font-medium px-12">Private Label</span>
+            <span class="text-white/10 px-4">·</span>
+            <span class="text-xs uppercase tracking-[0.5em] text-white/20 font-medium px-12">Zero Preservatives</span>
+            <span class="text-white/10 px-4">·</span>
+            <span class="text-xs uppercase tracking-[0.5em] text-white/20 font-medium px-12">IQF Frozen</span>
+            <span class="text-white/10 px-4">·</span>
+            <span class="text-xs uppercase tracking-[0.5em] text-white/20 font-medium px-12">Worldwide Shipping</span>
+            <span class="text-white/10 px-4">·</span>
+            <span class="text-xs uppercase tracking-[0.5em] text-white/20 font-medium px-12">Cold Chain Guaranteed</span>
+            <span class="text-white/10 px-4">·</span>
+        </div>
+    </div>
+
+    <!-- ═══ PRODUCTS ═══ -->
+    <section id="products" class="bg-[#F2E8D5] text-[#3D1440] px-8 md:px-20 py-12 md:py-16 overflow-hidden">
+
+        <p class="text-[9px] uppercase tracking-[0.55em] text-[#3D1440]/[0.2] mb-8 font-medium" data-i18n="prod_label">Our Products</p>
+
+        <div class="mb-10 max-w-4xl">
+            <div class="word-slide block overflow-hidden mb-1">
+                <span class="word-inner block font-extrabold tracking-tighter leading-[0.9]" style="font-size: clamp(1.8rem, 4vw, 3.5rem);" data-i18n="prod_h1">Three products.</span>
+            </div>
+            <div class="word-slide block overflow-hidden">
+                <span class="word-inner block font-extrabold tracking-tighter leading-[0.9] text-[#3D1440]/[0.28]" style="font-size: clamp(1.8rem, 4vw, 3.5rem);" data-i18n="prod_h2">Infinite applications.</span>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-px" style="background: rgba(61,20,64,0.08);">
+
+            <!-- Product 1 -->
+            <div class="fade-up flex flex-col p-7 md:p-8" style="background:#F2E8D5;">
+                <div class="text-[8px] uppercase tracking-[0.5em] text-[#3D1440]/[0.18] mb-4 font-medium">01</div>
+                <h3 class="font-extrabold tracking-tighter leading-tight mb-3" style="font-size: clamp(1.2rem, 2vw, 1.8rem);" data-i18n="prod_1_name">Pure Açaí Pulp</h3>
+                <p class="text-[#3D1440]/[0.42] text-sm font-light leading-relaxed flex-1 mb-6" data-i18n="prod_1_desc">The fruit in its most authentic form. No added sugar, no guaraná, no dilution. Clean enough for athletes who read every label.</p>
+                <div class="border-t border-[#3D1440]/[0.07] pt-4">
+                    <span class="text-[8px] uppercase tracking-[0.4em] text-[#3D1440]/[0.2] block mb-3 font-medium" data-i18n="prod_format_lbl">Available formats</span>
+                    <div class="flex gap-2 flex-wrap">
+                        <span class="text-[9px] uppercase tracking-widest text-[#3D1440]/[0.5] border border-[#3D1440]/[0.12] rounded-full px-3 py-1 font-medium" data-i18n="prod_fmt_bag">Bags</span>
+                        <span class="text-[9px] uppercase tracking-widest text-[#3D1440]/[0.5] border border-[#3D1440]/[0.12] rounded-full px-3 py-1 font-medium" data-i18n="prod_fmt_aseptic">Aseptic Pack</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 2 -->
+            <div class="fade-up flex flex-col p-7 md:p-8" style="background:#F2E8D5; transition-delay:0.1s;">
+                <div class="text-[8px] uppercase tracking-[0.5em] text-[#3D1440]/[0.18] mb-4 font-medium">02</div>
+                <h3 class="font-extrabold tracking-tighter leading-tight mb-3" style="font-size: clamp(1.2rem, 2vw, 1.8rem);" data-i18n="prod_2_name">Açaí + Guaraná</h3>
+                <p class="text-[#3D1440]/[0.42] text-sm font-light leading-relaxed flex-1 mb-6" data-i18n="prod_2_desc">Brazil's original energy combination. Natural caffeine from guaraná without the crash — built for endurance athletes and pre-workout fuel.</p>
+                <div class="border-t border-[#3D1440]/[0.07] pt-4">
+                    <span class="text-[8px] uppercase tracking-[0.4em] text-[#3D1440]/[0.2] block mb-3 font-medium" data-i18n="prod_format_lbl">Available formats</span>
+                    <div class="flex gap-2 flex-wrap">
+                        <span class="text-[9px] uppercase tracking-widest text-[#3D1440]/[0.5] border border-[#3D1440]/[0.12] rounded-full px-3 py-1 font-medium" data-i18n="prod_fmt_bag">Bags</span>
+                        <span class="text-[9px] uppercase tracking-widest text-[#3D1440]/[0.5] border border-[#3D1440]/[0.12] rounded-full px-3 py-1 font-medium" data-i18n="prod_fmt_aseptic">Aseptic Pack</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 3 -->
+            <div class="fade-up flex flex-col p-7 md:p-8" style="background:#F2E8D5; transition-delay:0.2s;">
+                <div class="text-[8px] uppercase tracking-[0.5em] text-[#3D1440]/[0.18] mb-4 font-medium">03</div>
+                <h3 class="font-extrabold tracking-tighter leading-tight mb-3" style="font-size: clamp(1.2rem, 2vw, 1.8rem);" data-i18n="prod_3_name">Açaí + Banana</h3>
+                <p class="text-[#3D1440]/[0.42] text-sm font-light leading-relaxed flex-1 mb-6" data-i18n="prod_3_desc">Potassium meets polyphenols. Natural sweetness from ripe banana, no added sugar needed. The crowd favourite for smoothie bars and juice counters worldwide.</p>
+                <div class="border-t border-[#3D1440]/[0.07] pt-4">
+                    <span class="text-[8px] uppercase tracking-[0.4em] text-[#3D1440]/[0.2] block mb-3 font-medium" data-i18n="prod_format_lbl">Available formats</span>
+                    <div class="flex gap-2 flex-wrap">
+                        <span class="text-[9px] uppercase tracking-widest text-[#3D1440]/[0.5] border border-[#3D1440]/[0.12] rounded-full px-3 py-1 font-medium" data-i18n="prod_fmt_bag">Bags</span>
+                        <span class="text-[9px] uppercase tracking-widest text-[#3D1440]/[0.5] border border-[#3D1440]/[0.12] rounded-full px-3 py-1 font-medium" data-i18n="prod_fmt_aseptic">Aseptic Pack</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="mt-8 text-center">
+            <a href="#contact" class="inline-block text-xs font-bold uppercase tracking-widest border border-[#3D1440]/30 px-8 py-4 rounded-full hover:bg-[#3D1440] hover:text-[#F2E8D5] transition" data-i18n="prod_cta">Request Samples &amp; Pricing</a>
+        </div>
+
+    </section>
+
+    <!-- ═══ THE WINDOW ═══ -->
+    <section id="why" class="relative bg-[#1a0820] text-white overflow-hidden border-t border-white/[0.04]">
+        <div class="flex flex-col px-8 md:px-20 pt-14 md:pt-20 pb-12 md:pb-16">
+
+            <p class="text-[9px] uppercase tracking-[0.55em] text-white/[0.12] font-medium" data-i18n="win_label">Post-Workout · Metabolic Recovery · B2B</p>
+
+            <div class="flex flex-col justify-center py-6 md:py-10">
+
+                <!-- Animated 30 -->
+                <div class="leading-none mb-3">
+                    <span class="font-extrabold tracking-tighter text-white fact-number" data-val="30" style="font-size: clamp(4rem, 15vw, 12rem);">0</span>
+                </div>
+
+                <div class="flex items-center gap-5 mb-7 md:mb-10">
+                    <div class="w-16 h-px bg-white/[0.12] shrink-0 line-expand"></div>
+                    <span class="text-[8px] uppercase tracking-[0.5em] text-white/[0.18] font-medium" data-i18n="win_sub">MINUTES. THAT'S YOUR WINDOW.</span>
+                </div>
+
+                <div class="max-w-5xl">
+                    <div class="word-slide block overflow-hidden mb-1">
+                        <span class="word-inner block font-extrabold tracking-tighter leading-[0.9]" style="font-size: clamp(1.3rem, 3vw, 3.2rem);" data-i18n="win_h1">After training, glycogen is depleted.</span>
+                    </div>
+                    <div class="word-slide block overflow-hidden mb-5 md:mb-7">
+                        <span class="word-inner block font-extrabold tracking-tighter leading-[0.9] text-white/[0.28]" style="font-size: clamp(1.3rem, 3vw, 3.2rem);" data-i18n="win_h2">What athletes eat next changes everything.</span>
+                    </div>
+                    <p class="text-white/[0.22] font-light leading-relaxed max-w-md fade-up text-sm" style="transition-delay:0.35s;" data-i18n="win_body">
+                        You don't just sell açaí. You sell the 30-minute window. Stock the product that makes real recovery possible — and become where athletes go after every session.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Three data readouts -->
+            <div class="grid grid-cols-3 gap-4 md:gap-10 border-t border-white/[0.05] pt-7 md:pt-9">
+                <div class="fade-up">
+                    <p class="text-[7px] uppercase tracking-[0.45em] text-white/[0.12] mb-3 font-medium" data-i18n="win_s1_lbl">Anthocyanins</p>
+                    <div class="font-extrabold tracking-tighter leading-none mb-2 fact-number" data-val="1000" style="font-size: clamp(1.4rem, 2.5vw, 2.8rem);">0</div>
+                    <p class="text-[7px] uppercase tracking-[0.4em] text-white/[0.14] mb-3" data-i18n="win_s1_unit">mg / 100g</p>
+                    <div class="h-px bg-white/[0.05] mb-3 line-expand"></div>
+                    <p class="text-white/[0.18] text-xs font-light leading-relaxed hidden md:block" data-i18n="win_s1_desc">Reduces DOMS. Athletes feel it by morning.</p>
+                </div>
+                <div class="fade-up" style="transition-delay:0.1s;">
+                    <p class="text-[7px] uppercase tracking-[0.45em] text-white/[0.12] mb-3 font-medium" data-i18n="win_s2_lbl">Natural Carbs</p>
+                    <div class="font-extrabold tracking-tighter leading-none mb-2 fact-number" data-val="15" style="font-size: clamp(1.4rem, 2.5vw, 2.8rem);">0</div>
+                    <p class="text-[7px] uppercase tracking-[0.4em] text-white/[0.14] mb-3" data-i18n="win_s2_unit">g / 100g</p>
+                    <div class="h-px bg-white/[0.05] mb-3 line-expand"></div>
+                    <p class="text-white/[0.18] text-xs font-light leading-relaxed hidden md:block" data-i18n="win_s2_desc">Clean glycogen synthesis. No spike.</p>
+                </div>
+                <div class="fade-up" style="transition-delay:0.2s;">
+                    <p class="text-[7px] uppercase tracking-[0.45em] text-white/[0.12] mb-3 font-medium" data-i18n="win_s3_lbl">Additives</p>
+                    <div class="font-extrabold tracking-tighter leading-none mb-2" style="font-size: clamp(1.4rem, 2.5vw, 2.8rem);">0</div>
+                    <p class="text-[7px] uppercase tracking-[0.4em] text-white/[0.14] mb-3" data-i18n="win_s3_unit">none</p>
+                    <div class="h-px bg-white/[0.05] mb-3 line-expand"></div>
+                    <p class="text-white/[0.18] text-xs font-light leading-relaxed hidden md:block" data-i18n="win_s3_desc">Athletes read labels. This one is clean.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ COMPOUND BREAKDOWN ═══ -->
+    <section class="bg-[#F2E8D5] text-[#3D1440] px-8 md:px-20 py-10 md:py-14 overflow-hidden">
+
+        <p class="text-[9px] uppercase tracking-[0.55em] text-[#3D1440]/[0.2] mb-8 md:mb-12 font-medium" data-i18n="bkd_label">What's inside every serving</p>
+
+        <div class="compound-list">
+
+            <div class="compound-row border-t border-[#3D1440]/[0.07] py-6 md:py-8 flex flex-col md:flex-row md:items-end justify-between gap-4 md:gap-16">
+                <div class="overflow-hidden min-w-0">
+                    <span class="wipe-reveal block font-extrabold tracking-tighter leading-[0.9]" style="font-size: clamp(1.8rem, 5vw, 5rem);" data-i18n="bkd_1_name">ANTHOCYANINS</span>
+                </div>
+                <div class="shrink-0 md:max-w-[300px] md:text-right pb-1">
+                    <div class="text-[8px] uppercase tracking-[0.4em] text-[#3D1440]/[0.2] mb-2 font-medium" data-i18n="bkd_1_spec">1,000mg / 100g</div>
+                    <p class="text-[#3D1440]/[0.4] text-sm font-light leading-relaxed" data-i18n="bkd_1_desc">Anti-inflammatory polyphenol. Reduces post-workout DOMS. Athletes feel the difference by morning — and they come back for it.</p>
+                </div>
+            </div>
+
+            <div class="compound-row border-t border-[#3D1440]/[0.07] py-6 md:py-8 flex flex-col md:flex-row md:items-end justify-between gap-4 md:gap-16">
+                <div class="overflow-hidden min-w-0">
+                    <span class="wipe-reveal block font-extrabold tracking-tighter leading-[0.9]" style="font-size: clamp(1.8rem, 5vw, 5rem);" data-i18n="bkd_2_name">NATURAL CARBS</span>
+                </div>
+                <div class="shrink-0 md:max-w-[300px] md:text-right pb-1">
+                    <div class="text-[8px] uppercase tracking-[0.4em] text-[#3D1440]/[0.2] mb-2 font-medium" data-i18n="bkd_2_spec">15g / 100g</div>
+                    <p class="text-[#3D1440]/[0.4] text-sm font-light leading-relaxed" data-i18n="bkd_2_desc">Fructose + glucose complex. Clean glycogen replenishment inside the 30-minute window. No spike, no crash.</p>
+                </div>
+            </div>
+
+            <div class="compound-row border-t border-b border-[#3D1440]/[0.07] py-6 md:py-8 flex flex-col md:flex-row md:items-end justify-between gap-4 md:gap-16">
+                <div class="overflow-hidden min-w-0">
+                    <span class="wipe-reveal block font-extrabold tracking-tighter leading-[0.9]" style="font-size: clamp(1.8rem, 5vw, 5rem);" data-i18n="bkd_3_name">ZERO ADDITIVES</span>
+                </div>
+                <div class="shrink-0 md:max-w-[300px] md:text-right pb-1">
+                    <div class="text-[8px] uppercase tracking-[0.4em] text-[#3D1440]/[0.2] mb-2 font-medium" data-i18n="bkd_3_spec">none · clean label</div>
+                    <p class="text-[#3D1440]/[0.4] text-sm font-light leading-relaxed" data-i18n="bkd_3_desc">Athletes read every label. When they see nothing but açaí, they trust your brand. That trust compounds into every repeat purchase.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ YOUR MARKET ═══ -->
+    <section class="bg-[#3D1440] text-white overflow-hidden">
+
+        <!-- Oversized ticker -->
+        <div class="overflow-hidden border-b border-white/[0.05] py-4 md:py-5" aria-hidden="true">
+            <div class="big-ticker-track select-none">
+                <span class="font-extrabold tracking-tighter text-white/[0.05] px-8 whitespace-nowrap" style="font-size: clamp(2.5rem, 6vw, 5.5rem);">REAL RECOVERY</span>
+                <span class="font-extrabold tracking-tighter text-white/[0.05] px-4 whitespace-nowrap" style="font-size: clamp(2.5rem, 6vw, 5.5rem);">·</span>
+                <span class="font-extrabold tracking-tighter text-white/[0.05] px-8 whitespace-nowrap" style="font-size: clamp(2.5rem, 6vw, 5.5rem);">REAL FUEL</span>
+                <span class="font-extrabold tracking-tighter text-white/[0.05] px-4 whitespace-nowrap" style="font-size: clamp(2.5rem, 6vw, 5.5rem);">·</span>
+                <span class="font-extrabold tracking-tighter text-white/[0.05] px-8 whitespace-nowrap" style="font-size: clamp(2.5rem, 6vw, 5.5rem);">REAL AÇAÍ</span>
+                <span class="font-extrabold tracking-tighter text-white/[0.05] px-4 whitespace-nowrap" style="font-size: clamp(2.5rem, 6vw, 5.5rem);">·</span>
+                <span class="font-extrabold tracking-tighter text-white/[0.05] px-8 whitespace-nowrap" style="font-size: clamp(2.5rem, 6vw, 5.5rem);">REAL RECOVERY</span>
+                <span class="font-extrabold tracking-tighter text-white/[0.05] px-4 whitespace-nowrap" style="font-size: clamp(2.5rem, 6vw, 5.5rem);">·</span>
+                <span class="font-extrabold tracking-tighter text-white/[0.05] px-8 whitespace-nowrap" style="font-size: clamp(2.5rem, 6vw, 5.5rem);">REAL FUEL</span>
+                <span class="font-extrabold tracking-tighter text-white/[0.05] px-4 whitespace-nowrap" style="font-size: clamp(2.5rem, 6vw, 5.5rem);">·</span>
+                <span class="font-extrabold tracking-tighter text-white/[0.05] px-8 whitespace-nowrap" style="font-size: clamp(2.5rem, 6vw, 5.5rem);">REAL AÇAÍ</span>
+                <span class="font-extrabold tracking-tighter text-white/[0.05] px-4 whitespace-nowrap" style="font-size: clamp(2.5rem, 6vw, 5.5rem);">·</span>
+            </div>
+        </div>
+
+        <div class="px-8 md:px-20 pt-12 pb-16">
+
+            <p class="text-[9px] uppercase tracking-[0.55em] text-white/[0.18] font-medium mb-6" data-i18n="mkt_label">The B2B opportunity</p>
+
+            <div class="mb-12 max-w-5xl">
+                <div class="word-slide block overflow-hidden mb-1">
+                    <span class="word-inner block font-extrabold tracking-tighter leading-[0.88]" style="font-size: clamp(1.8rem, 4vw, 4rem);" data-i18n="mkt_h1">Your customers are</span>
+                </div>
+                <div class="word-slide block overflow-hidden mb-1">
+                    <span class="word-inner block font-extrabold tracking-tighter leading-[0.88]" style="font-size: clamp(1.8rem, 4vw, 4rem);" data-i18n="mkt_h2">already athletes.</span>
+                </div>
+                <div class="word-slide block overflow-hidden">
+                    <span class="word-inner block font-extrabold tracking-tighter leading-[0.88] text-white/[0.22]" style="font-size: clamp(1.8rem, 4vw, 4rem);" data-i18n="mkt_h3">Give them what they're training for.</span>
+                </div>
+            </div>
+
+            <!-- Market rows -->
+            <div class="market-list border-t border-white/[0.07]">
+
+                <div class="market-row flex flex-col md:flex-row md:items-start gap-3 md:gap-0 py-6 md:py-8 border-b border-white/[0.07]">
+                    <span class="text-[8px] uppercase tracking-[0.5em] text-white/[0.15] font-medium shrink-0 md:w-20 md:pt-2">01</span>
+                    <div class="flex-1 md:px-8">
+                        <h3 class="font-extrabold tracking-tight leading-tight mb-3" style="font-size: clamp(1.2rem, 2.2vw, 2rem);" data-i18n="mkt_1_title">Gym & CrossFit Nutrition Bars</h3>
+                        <p class="text-white/[0.28] text-sm font-light leading-relaxed max-w-lg" data-i18n="mkt_1_desc">Members finish a class and walk straight to your bar. Açaí bowls become the ritual. We supply the fruit that turns your counter into a daily post-workout habit — and a recurring revenue stream.</p>
+                    </div>
+                    <span class="text-[8px] uppercase tracking-widest text-white/[0.15] font-bold shrink-0 md:w-44 md:text-right md:pt-2 hidden md:block" data-i18n="mkt_1_tag">High-frequency revenue →</span>
+                </div>
+
+                <div class="market-row flex flex-col md:flex-row md:items-start gap-3 md:gap-0 py-6 md:py-8 border-b border-white/[0.07]">
+                    <span class="text-[8px] uppercase tracking-[0.5em] text-white/[0.15] font-medium shrink-0 md:w-20 md:pt-2">02</span>
+                    <div class="flex-1 md:px-8">
+                        <h3 class="font-extrabold tracking-tight leading-tight mb-3" style="font-size: clamp(1.2rem, 2.2vw, 2rem);" data-i18n="mkt_2_title">Sports Nutrition Retail</h3>
+                        <p class="text-white/[0.28] text-sm font-light leading-relaxed max-w-lg" data-i18n="mkt_2_desc">Your customers already trust your brand. Adding real recovery nutrition deepens it. Private label açaí under your identity — our supply chain, your margin, your athletes' loyalty.</p>
+                    </div>
+                    <span class="text-[8px] uppercase tracking-widest text-white/[0.15] font-bold shrink-0 md:w-44 md:text-right md:pt-2 hidden md:block" data-i18n="mkt_2_tag">White-label available →</span>
+                </div>
+
+                <div class="market-row flex flex-col md:flex-row md:items-start gap-3 md:gap-0 py-6 md:py-8">
+                    <span class="text-[8px] uppercase tracking-[0.5em] text-white/[0.15] font-medium shrink-0 md:w-20 md:pt-2">03</span>
+                    <div class="flex-1 md:px-8">
+                        <h3 class="font-extrabold tracking-tight leading-tight mb-3" style="font-size: clamp(1.2rem, 2.2vw, 2rem);" data-i18n="mkt_3_title">Health Food Chains & Cafés</h3>
+                        <p class="text-white/[0.28] text-sm font-light leading-relaxed max-w-lg" data-i18n="mkt_3_desc">Health-conscious customers read every label. When they see nothing but real açaí, you own the shelf. Premium positioning without premium complexity.</p>
+                    </div>
+                    <span class="text-[8px] uppercase tracking-widest text-white/[0.15] font-bold shrink-0 md:w-44 md:text-right md:pt-2 hidden md:block" data-i18n="mkt_3_tag">Premium positioning →</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ B2B ═══ -->
+    <section id="b2b" class="bg-[#1a0820] text-white px-8 md:px-20 py-12 md:py-16 overflow-hidden">
+
+        <p class="text-[9px] uppercase tracking-[0.55em] text-white/[0.18] mb-8 font-medium" data-i18n="b2b_label">Import · Logistics · Partnership</p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-16 mb-10 md:mb-14 max-w-5xl">
+            <div>
+                <div class="word-slide block overflow-hidden mb-1">
+                    <span class="word-inner block font-extrabold tracking-tighter leading-[0.9]" style="font-size: clamp(1.8rem, 3.5vw, 3.5rem);" data-i18n="b2b_h1">Built for</span>
+                </div>
+                <div class="word-slide block overflow-hidden">
+                    <span class="word-inner block font-extrabold tracking-tighter leading-[0.9] text-white/[0.25]" style="font-size: clamp(1.8rem, 3.5vw, 3.5rem);" data-i18n="b2b_h2">global scale.</span>
+                </div>
+            </div>
+            <div class="flex items-end">
+                <p class="text-white/[0.32] font-light text-sm leading-relaxed" data-i18n="b2b_body">From minimum orders to full container shipments — we handle cold chain logistics, export documentation, and private label production so you can focus on selling.</p>
+            </div>
+        </div>
+
+        <!-- 4 stat boxes -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-px mb-10 md:mb-14" style="background: rgba(255,255,255,0.04);">
+            <div class="b2b-card pt-7 pb-7 md:pr-10 px-0" style="background:#1a0820;">
+                <span class="text-[7px] uppercase tracking-[0.45em] text-white/[0.12] block mb-4 font-medium" data-i18n="b2b_1_lbl">Minimum Order</span>
+                <span class="font-extrabold tracking-tighter leading-none block mb-2" style="font-size: clamp(2rem, 4vw, 3.5rem);">100</span>
+                <span class="text-[8px] uppercase tracking-widest text-white/[0.14] font-medium" data-i18n="b2b_1_sub">kg / order</span>
+            </div>
+            <div class="b2b-card pt-7 pb-7 md:px-10 px-0" style="background:#1a0820; transition-delay:0.08s;">
+                <span class="text-[7px] uppercase tracking-[0.45em] text-white/[0.12] block mb-4 font-medium" data-i18n="b2b_2_lbl">Lead Time</span>
+                <span class="font-extrabold tracking-tighter leading-none block mb-2" style="font-size: clamp(2rem, 4vw, 3.5rem);">15</span>
+                <span class="text-[8px] uppercase tracking-widest text-white/[0.14] font-medium" data-i18n="b2b_2_sub">business days</span>
+            </div>
+            <div class="b2b-card pt-7 pb-7 md:px-10 px-0" style="background:#1a0820; transition-delay:0.16s;">
+                <span class="text-[7px] uppercase tracking-[0.45em] text-white/[0.12] block mb-4 font-medium" data-i18n="b2b_3_lbl">Cold Chain</span>
+                <span class="font-extrabold tracking-tighter leading-none block mb-2" style="font-size: clamp(2rem, 4vw, 3.5rem);">−18</span>
+                <span class="text-[8px] uppercase tracking-widest text-white/[0.14] font-medium" data-i18n="b2b_3_sub">°C guaranteed</span>
+            </div>
+            <div class="b2b-card pt-7 pb-7 md:pl-10 px-0" style="background:#1a0820; transition-delay:0.24s;">
+                <span class="text-[7px] uppercase tracking-[0.45em] text-white/[0.12] block mb-4 font-medium" data-i18n="b2b_4_lbl">Destinations</span>
+                <span class="font-extrabold tracking-tighter leading-none block mb-2" style="font-size: clamp(2rem, 4vw, 3.5rem);">40+</span>
+                <span class="text-[8px] uppercase tracking-widest text-white/[0.14] font-medium" data-i18n="b2b_4_sub">countries</span>
+            </div>
+        </div>
+
+        <!-- Process steps -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-10 border-t border-white/[0.05] pt-10 md:pt-12">
+            <div class="fade-up">
+                <span class="text-[8px] uppercase tracking-[0.5em] text-white/[0.12] font-medium block mb-4">Step 01</span>
+                <h4 class="font-bold text-base tracking-tight mb-3" data-i18n="b2b_step1_title">Contact &amp; Sample</h4>
+                <p class="text-white/[0.25] text-sm font-light leading-relaxed" data-i18n="b2b_step1_desc">Fill out the form below. We ship product samples within 5 business days with full technical specs, certifications, and pricing sheets.</p>
+            </div>
+            <div class="fade-up" style="transition-delay:0.1s;">
+                <span class="text-[8px] uppercase tracking-[0.5em] text-white/[0.12] font-medium block mb-4">Step 02</span>
+                <h4 class="font-bold text-base tracking-tight mb-3" data-i18n="b2b_step2_title">Agreement &amp; Label</h4>
+                <p class="text-white/[0.25] text-sm font-light leading-relaxed" data-i18n="b2b_step2_desc">We finalize volumes, packaging, and private label artwork. Export documentation is prepared to your country's import regulations.</p>
+            </div>
+            <div class="fade-up" style="transition-delay:0.2s;">
+                <span class="text-[8px] uppercase tracking-[0.5em] text-white/[0.12] font-medium block mb-4">Step 03</span>
+                <h4 class="font-bold text-base tracking-tight mb-3" data-i18n="b2b_step3_title">Ship &amp; Scale</h4>
+                <p class="text-white/[0.25] text-sm font-light leading-relaxed" data-i18n="b2b_step3_desc">Full cold-chain shipment with real-time tracking. We stay on-call for reorders, seasonal planning, and market expansion into new territories.</p>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- ═══ PROOF ═══ -->
+    <section class="bg-[#1a0820] text-white px-8 md:px-20 pt-16 md:pt-20 pb-14 md:pb-16 relative overflow-hidden" style="border-radius: 48px 48px 0 0; margin-top: -48px; position: relative; z-index: 1;">
+
+        <div class="absolute right-[-8vw] bottom-[-4vw] pointer-events-none select-none overflow-hidden" aria-hidden="true">
+            <span class="font-extrabold tracking-tighter text-white/[0.018]" style="font-size: 38vw; line-height: 0.9;">10×</span>
+        </div>
+
+        <div class="relative z-10">
+
+            <div class="max-w-3xl mb-12 md:mb-16">
+                <div class="flex items-center gap-6 mb-8 md:mb-10">
+                    <div class="w-8 h-px bg-white/[0.15]"></div>
+                    <span class="text-[9px] uppercase tracking-[0.5em] text-white/[0.18]" data-i18n="prf_label">The numbers behind the ritual</span>
+                </div>
+                <p class="kinetic-line font-extrabold tracking-tight leading-[1.0]" style="font-size: clamp(1.4rem, 3.5vw, 3.5rem);" data-i18n-html="prf_h">
+                    Açaí carries 10× more<br>antioxidants than blueberry.<br><span class="text-white/[0.22]">Your athletes already know this.</span>
+                </p>
+            </div>
+
+            <!-- Performance numbers -->
+            <div class="perf-grid grid grid-cols-2 md:grid-cols-4 border-t border-white/[0.06]">
+                <div class="pt-8 pb-7 md:pr-10 border-b md:border-b-0 md:border-r border-white/[0.06]">
+                    <span class="text-[7px] uppercase tracking-[0.45em] text-white/[0.1] block mb-4 font-medium" data-i18n="prf_1_lbl">Recovery window</span>
+                    <span class="font-extrabold tracking-tighter leading-none perf-number block mb-2" data-val="30" data-suffix="min" style="font-size: clamp(2.2rem, 5vw, 5rem);">0</span>
+                    <span class="text-[8px] uppercase tracking-widest text-white/[0.12] font-medium" data-i18n="prf_1_sub">post-workout</span>
+                </div>
+                <div class="pt-8 pb-7 md:px-10 border-b md:border-b-0 md:border-r border-white/[0.06]">
+                    <span class="text-[7px] uppercase tracking-[0.45em] text-white/[0.1] block mb-4 font-medium" data-i18n="prf_2_lbl">Antioxidant capacity</span>
+                    <span class="font-extrabold tracking-tighter leading-none perf-number block mb-2" data-val="10" data-suffix="×" style="font-size: clamp(2.2rem, 5vw, 5rem);">0</span>
+                    <span class="text-[8px] uppercase tracking-widest text-white/[0.12] font-medium" data-i18n="prf_2_sub">vs blueberry</span>
+                </div>
+                <div class="pt-8 pb-7 md:px-10 md:border-r border-white/[0.06]">
+                    <span class="text-[7px] uppercase tracking-[0.45em] text-white/[0.1] block mb-4 font-medium" data-i18n="prf_3_lbl">Added sugars</span>
+                    <span class="font-extrabold tracking-tighter leading-none block mb-2" style="font-size: clamp(2.2rem, 5vw, 5rem);">0%</span>
+                    <span class="text-[8px] uppercase tracking-widest text-white/[0.12] font-medium" data-i18n="prf_3_sub">zero additives</span>
+                </div>
+                <div class="pt-8 pb-7 md:pl-10">
+                    <span class="text-[7px] uppercase tracking-[0.45em] text-white/[0.1] block mb-4 font-medium" data-i18n="prf_4_lbl">B2B partners</span>
+                    <span class="font-extrabold tracking-tighter leading-none perf-number block mb-2" data-val="500" data-suffix="+" style="font-size: clamp(2.2rem, 5vw, 5rem);">0</span>
+                    <span class="text-[8px] uppercase tracking-widest text-white/[0.12] font-medium" data-i18n="prf_4_sub">worldwide</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT — split screen -->
+    <section id="contact" class="flex flex-col md:flex-row">
+
+        <!-- Left: cream -->
+        <div class="fade-up w-full md:w-1/2 bg-[#F2E8D5] text-[#3D1440] px-10 md:px-20 py-14 md:py-20 flex flex-col justify-between">
+            <div>
+                <p class="text-xs uppercase tracking-[0.4em] text-[#3D1440]/30 mb-8" data-i18n="ct_label">Get in touch</p>
+                <h2 class="text-4xl md:text-5xl font-extrabold tracking-tighter leading-tight mb-5" data-i18n-html="ct_h">
+                    Stock the<br>real thing.
+                </h2>
+                <p class="text-[#3D1440]/50 font-light text-base leading-relaxed max-w-sm" data-i18n="ct_body">
+                    Our team responds within 24 hours with pricing, product specs, and a sample program — so your athletes get the real fuel they're looking for.
+                </p>
+            </div>
+            <div class="mt-10 md:mt-12 flex flex-col gap-4 text-sm text-[#3D1440]/40">
+                <span>b2b@nativeforest.com</span>
+                <span>+55 (11) 0000-0000</span>
+                <span data-i18n="ct_ships">Brazil — Ships worldwide</span>
+            </div>
+        </div>
+
+        <!-- Right: purple form -->
+        <div class="fade-up w-full md:w-1/2 bg-[#3D1440] text-white px-10 md:px-20 py-14 md:py-20 flex flex-col justify-center" style="transition-delay:0.15s">
+            <form onsubmit="handleSubmit(event)" class="flex flex-col gap-7 max-w-lg w-full mx-auto">
+
+                <div class="grid grid-cols-2 gap-8">
+                    <div>
+                        <label class="text-[10px] uppercase tracking-[0.35em] text-white/30 block mb-2" data-i18n="fm_first">First Name</label>
+                        <input required type="text" data-i18n-ph="fm_first_ph" placeholder="John" class="field">
+                    </div>
+                    <div>
+                        <label class="text-[10px] uppercase tracking-[0.35em] text-white/30 block mb-2" data-i18n="fm_last">Last Name</label>
+                        <input required type="text" data-i18n-ph="fm_last_ph" placeholder="Smith" class="field">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="text-[10px] uppercase tracking-[0.35em] text-white/30 block mb-2" data-i18n="fm_company">Company</label>
+                    <input required type="text" data-i18n-ph="fm_company_ph" placeholder="Your Company Ltd." class="field">
+                </div>
+
+                <div>
+                    <label class="text-[10px] uppercase tracking-[0.35em] text-white/30 block mb-2" data-i18n="fm_email">Business Email</label>
+                    <input required type="email" placeholder="john@company.com" class="field">
+                </div>
+
+                <div class="grid grid-cols-2 gap-8">
+                    <div>
+                        <label class="text-[10px] uppercase tracking-[0.35em] text-white/30 block mb-2" data-i18n="fm_country">Country</label>
+                        <select required class="field appearance-none cursor-pointer">
+                            <option value="" disabled selected data-i18n="fm_select">Select</option>
+                            <option>United States</option>
+                            <option>United Kingdom</option>
+                            <option>Germany</option>
+                            <option>France</option>
+                            <option>Japan</option>
+                            <option>Australia</option>
+                            <option>Canada</option>
+                            <option data-i18n="fm_other">Other</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="text-[10px] uppercase tracking-[0.35em] text-white/30 block mb-2" data-i18n="fm_type">Business Type</label>
+                        <select required class="field appearance-none cursor-pointer" id="btype-select">
+                            <option value="" disabled selected data-i18n="fm_select">Select</option>
+                            <option data-i18n="fm_t1">Distributor / Importer</option>
+                            <option data-i18n="fm_t2">Retail Chain</option>
+                            <option data-i18n="fm_t3">Restaurant / Café</option>
+                            <option data-i18n="fm_t4">Juice Bar</option>
+                            <option data-i18n="fm_t5">Private Label</option>
+                            <option data-i18n="fm_other">Other</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="text-[10px] uppercase tracking-[0.35em] text-white/30 block mb-2" data-i18n="fm_whatsapp">WhatsApp</label>
+                    <input type="tel" data-i18n-ph="fm_whatsapp_ph" placeholder="+1 (555) 000-0000" class="field">
+                </div>
+
+                <div class="grid grid-cols-2 gap-8">
+                    <div>
+                        <label class="text-[10px] uppercase tracking-[0.35em] text-white/30 block mb-2" data-i18n="fm_volume">Estimated Volume</label>
+                        <select class="field appearance-none cursor-pointer">
+                            <option value="" disabled selected data-i18n="fm_select">Select</option>
+                            <option data-i18n="fm_v1">Under 100 kg</option>
+                            <option data-i18n="fm_v2">100 – 500 kg</option>
+                            <option data-i18n="fm_v3">500 kg – 1 t</option>
+                            <option data-i18n="fm_v4">1 t – 5 t</option>
+                            <option data-i18n="fm_v5">5 t+</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="text-[10px] uppercase tracking-[0.35em] text-white/30 block mb-2" data-i18n="fm_product">Product Interest</label>
+                        <select class="field appearance-none cursor-pointer">
+                            <option value="" disabled selected data-i18n="fm_select">Select</option>
+                            <option data-i18n="fm_p1">Pure Açaí Pulp</option>
+                            <option data-i18n="fm_p2">Açaí + Guaraná</option>
+                            <option data-i18n="fm_p3">Açaí + Banana</option>
+                            <option data-i18n="fm_p_all">All Products</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="text-[10px] uppercase tracking-[0.35em] text-white/30 block mb-2" data-i18n="fm_msg">Message</label>
+                    <textarea required rows="3" data-i18n-ph="fm_msg_ph" placeholder="Tell us about your business and volume needs..." class="field resize-none"></textarea>
+                </div>
+
+                <div class="flex items-start gap-4">
+                    <input required type="checkbox" id="privacy" class="mt-1 accent-[#F2E8D5] shrink-0">
+                    <label for="privacy" class="text-xs text-white/25 leading-relaxed" data-i18n-html="fm_privacy">
+                        I agree to the <a href="#" class="underline hover:text-white/60 transition">Privacy Policy</a> and consent to being contacted by NativeForest.
+                    </label>
+                </div>
+
+                <button type="submit" class="w-full py-4 bg-[#F2E8D5] text-[#3D1440] font-extrabold rounded-full hover:bg-white transition hover:scale-[1.02] text-sm tracking-widest uppercase" data-i18n="fm_submit">
+                    Send Request
+                </button>
+
+                <p id="form-success" class="hidden text-center text-[#F2E8D5]/60 text-xs tracking-widest uppercase" data-i18n="fm_success">
+                    Message sent — we'll be in touch within 24h.
+                </p>
+            </form>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-[#1e0820] text-white px-8 md:px-24 py-16">
+        <div class="flex flex-col md:flex-row justify-between items-start gap-12 mb-16">
+            <div>
+                <div class="text-lg font-extrabold tracking-tighter">NATIVE FOREST</div>
+                <span class="text-[8px] uppercase tracking-[0.35em] opacity-30">nativeforest.com</span>
+                <p class="mt-6 text-white/25 text-sm font-light max-w-xs leading-relaxed" data-i18n="ft_tagline">
+                    Real fruit. Zero compromise. Straight from the tree to your business.
+                </p>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-x-20 gap-y-8 text-sm">
+                <div class="flex flex-col gap-4">
+                    <span class="text-[10px] uppercase tracking-widest text-white/25 font-bold" data-i18n="ft_products">Products</span>
+                    <a href="#products" class="text-white/40 hover:text-white transition">Pure Açaí Pulp</a>
+                    <a href="#products" class="text-white/40 hover:text-white transition">Açaí + Guaraná</a>
+                    <a href="#products" class="text-white/40 hover:text-white transition">Açaí + Banana</a>
+                    <a href="#contact" class="text-white/40 hover:text-white transition">Private Label</a>
+                </div>
+                <div class="flex flex-col gap-4">
+                    <span class="text-[10px] uppercase tracking-widest text-white/25 font-bold">Company</span>
+                    <a href="#about" class="text-white/40 hover:text-white transition">About</a>
+                    <a href="#why" class="text-white/40 hover:text-white transition">Why Us</a>
+                    <a href="#contact" class="text-white/40 hover:text-white transition">Contact</a>
+                    <a href="#" class="text-white/40 hover:text-white transition">Certifications</a>
+                </div>
+                <div class="flex flex-col gap-4">
+                    <span class="text-[10px] uppercase tracking-widest text-white/25 font-bold">Legal</span>
+                    <a href="#" class="text-white/40 hover:text-white transition">Privacy Policy</a>
+                    <a href="#" class="text-white/40 hover:text-white transition">Terms & Conditions</a>
+                    <a href="#" class="text-white/40 hover:text-white transition">Cookie Policy</a>
+                    <a href="#" class="text-white/40 hover:text-white transition">LGPD / GDPR</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="border-t border-white/5 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-white/20">
+            <span>© 2025 NativeForest. All rights reserved.</span>
+            <div class="flex gap-6">
+                <a href="#" class="hover:text-white/60 transition">IG</a>
+                <a href="#" class="hover:text-white/60 transition">FB</a>
+                <a href="#" class="hover:text-white/60 transition">WA</a>
+                <a href="#" class="hover:text-white/60 transition">LI</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- COOKIE CONSENT -->
+    <div id="cookie-banner" class="fixed bottom-0 left-0 w-full z-[999] px-6 py-4 md:px-12 md:py-5 flex flex-col md:flex-row items-start md:items-center justify-between gap-4" style="background:rgba(18,5,22,0.97); backdrop-filter:blur(10px); border-top:1px solid rgba(255,255,255,0.05);">
+        <p class="text-white/35 text-xs font-light leading-relaxed max-w-2xl" data-i18n-html="ck_text">
+            We use cookies to improve your experience. By continuing, you agree to our <a href="#" class="underline hover:text-white/60 transition">Cookie Policy</a> and <a href="#" class="underline hover:text-white/60 transition">Privacy Policy</a>. LGPD / GDPR compliant.
+        </p>
+        <div class="flex gap-3 shrink-0">
+            <button onclick="acceptCookies()" class="text-[9px] uppercase tracking-widest font-bold bg-[#F2E8D5] text-[#3D1440] px-5 py-2.5 rounded-full hover:bg-white transition" data-i18n="ck_accept">Accept</button>
+            <button onclick="declineCookies()" class="text-[9px] uppercase tracking-widest font-medium text-white/30 border border-white/10 px-5 py-2.5 rounded-full hover:text-white/60 transition" data-i18n="ck_decline">Decline</button>
+        </div>
+    </div>
+
+    <script>
+        function animateNumber(el, end, duration) {
+            const suffix = el.dataset.suffix || '';
+            let t0 = null;
+            const step = ts => {
+                if (!t0) t0 = ts;
+                const p = Math.min((ts - t0) / duration, 1);
+                const ease = 1 - Math.pow(1 - p, 3);
+                el.textContent = Math.floor(ease * end);
+                if (p < 1) requestAnimationFrame(step);
+                else el.textContent = end + suffix;
+            };
+            requestAnimationFrame(step);
+        }
+
+        /* ── Hero counters ── */
+        const animateHeroCounters = () => {
+            const d = 2500;
+            const run = (el, s, e) => {
+                let t0 = null;
+                const step = ts => {
+                    if (!t0) t0 = ts;
+                    const p = Math.min((ts - t0) / d, 1);
+                    el.innerText = Math.floor(p * (e - s) + s);
+                    if (p < 1) requestAnimationFrame(step);
+                };
+                requestAnimationFrame(step);
+            };
+            run(document.getElementById('count-down'), 100, 0);
+            run(document.getElementById('count-up'), 0, 100);
+            setTimeout(() => document.getElementById('strike-text').classList.add('active'), 300);
+        };
+
+        new IntersectionObserver(entries => {
+            entries.forEach(e => { if (e.isIntersecting) animateHeroCounters(); });
+        }, { threshold: 0.2 }).observe(document.getElementById('stats-section'));
+
+        new IntersectionObserver(entries => {
+            entries.forEach(e => {
+                if (e.isIntersecting) {
+                    document.querySelector('.model-img').classList.add('show');
+                    document.querySelector('.product-img').classList.add('show');
+                }
+            });
+        }, { threshold: 0.1 }).observe(document.getElementById('showcase-section'));
+
+        /* ── Fade-up ── */
+        const fadeObs = new IntersectionObserver(entries => {
+            entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+        }, { threshold: 0.15 });
+        document.querySelectorAll('.fade-up').forEach(el => fadeObs.observe(el));
+        document.querySelectorAll('.b2b-card').forEach(el => fadeObs.observe(el));
+
+        /* ── Word slide ── */
+        const slideObs = new IntersectionObserver(entries => {
+            entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+        }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
+        document.querySelectorAll('.word-slide').forEach(el => slideObs.observe(el));
+
+        /* ── Line expand / grow ── */
+        const lineObs = new IntersectionObserver(entries => {
+            entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+        }, { threshold: 0.4 });
+        document.querySelectorAll('.line-expand, .line-grow').forEach(el => lineObs.observe(el));
+
+        /* ── Clip-path wipe reveal ── */
+        const wipeObs = new IntersectionObserver(entries => {
+            entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+        }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+        document.querySelectorAll('.wipe-reveal').forEach(el => wipeObs.observe(el));
+
+        /* ── Market rows — staggered ── */
+        const marketObs = new IntersectionObserver(entries => {
+            entries.forEach(e => {
+                if (e.isIntersecting) {
+                    e.target.querySelectorAll('.market-row').forEach((row, i) => {
+                        setTimeout(() => row.classList.add('visible'), i * 100);
+                    });
+                    marketObs.unobserve(e.target);
+                }
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.market-list').forEach(el => marketObs.observe(el));
+
+        /* ── Fact numbers (count-up on individual elements) ── */
+        const numObs = new IntersectionObserver(entries => {
+            entries.forEach(e => {
+                if (e.isIntersecting) {
+                    animateNumber(e.target, parseInt(e.target.dataset.val), 1600);
+                    numObs.unobserve(e.target);
+                }
+            });
+        }, { threshold: 0.3 });
+        document.querySelectorAll('.fact-number[data-val]').forEach(el => numObs.observe(el));
+
+        /* ── Performance numbers — staggered via grid container ── */
+        const perfObs = new IntersectionObserver(entries => {
+            entries.forEach(e => {
+                if (e.isIntersecting) {
+                    e.target.querySelectorAll('.perf-number').forEach((el, i) => {
+                        setTimeout(() => animateNumber(el, parseInt(el.dataset.val), 1400), i * 120);
+                    });
+                    perfObs.unobserve(e.target);
+                }
+            });
+        }, { threshold: 0.2 });
+        document.querySelectorAll('.perf-grid').forEach(el => perfObs.observe(el));
+
+        /* ── Kinetic statement ── */
+        const kineticObs = new IntersectionObserver(entries => {
+            entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+        }, { threshold: 0.3 });
+        document.querySelectorAll('.kinetic-line').forEach(el => kineticObs.observe(el));
+
+        /* ── Form ── */
+        function handleSubmit(e) {
+            e.preventDefault();
+            document.getElementById('form-success').classList.remove('hidden');
+            e.target.reset();
+        }
+
+        /* ── Smooth scroll ── */
+        document.querySelectorAll('a[href^="#"]').forEach(a => {
+            a.addEventListener('click', e => {
+                const t = document.querySelector(a.getAttribute('href'));
+                if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth' }); }
+            });
+        });
+
+        /* ══════════════════════════════════════════
+           I18N — LANGUAGE SWITCHER
+        ══════════════════════════════════════════ */
+        const i18n = {
+            en: {
+                nav_about:'About', nav_why:'Why Us', nav_contact:'Contact', nav_cta:'Partner With Us',
+                hero_label:'B2B · Export · Private Label',
+                hero_h1:"You can taste<br>it's real fruit.",
+                hero_body:'We harvest. We freeze. We deliver. Zero compromises between the tree and your business.',
+                hero_cta:'BECOME A PARTNER', hero_learn:'Learn more',
+                stats_strike:'preservatives, sugars & essences', stats_real:'real fruit',
+                stats_bold:'We deliver what truly matters:', stats_light:'fruit and nothing else.',
+                win_label:'Post-Workout · Metabolic Recovery · B2B',
+                win_sub:"MINUTES. THAT'S YOUR WINDOW.",
+                win_h1:'After training, glycogen is depleted.',
+                win_h2:'What athletes eat next changes everything.',
+                win_body:"You don't just sell açaí. You sell the 30-minute window. Stock the product that makes real recovery possible — and become where athletes go after every session.",
+                win_s1_lbl:'Anthocyanins', win_s1_unit:'mg / 100g', win_s1_desc:'Reduces DOMS. Athletes feel it by morning.',
+                win_s2_lbl:'Natural Carbs', win_s2_unit:'g / 100g', win_s2_desc:'Clean glycogen synthesis. No spike.',
+                win_s3_lbl:'Additives', win_s3_unit:'none', win_s3_desc:'Athletes read labels. This one is clean.',
+                bkd_label:"What's inside every serving",
+                bkd_1_name:'ANTHOCYANINS', bkd_1_spec:'1,000mg / 100g', bkd_1_desc:'Anti-inflammatory polyphenol. Reduces post-workout DOMS. Athletes feel the difference by morning — and they come back for it.',
+                bkd_2_name:'NATURAL CARBS', bkd_2_spec:'15g / 100g', bkd_2_desc:'Fructose + glucose complex. Clean glycogen replenishment inside the 30-minute window. No spike, no crash.',
+                bkd_3_name:'ZERO ADDITIVES', bkd_3_spec:'none · clean label', bkd_3_desc:"Athletes read every label. When they see nothing but açaí, they trust your brand. That trust compounds into every repeat purchase.",
+                mkt_label:'The B2B opportunity', mkt_h1:'Your customers are', mkt_h2:'already athletes.', mkt_h3:"Give them what they're training for.",
+                mkt_1_title:'Gym & CrossFit Nutrition Bars', mkt_1_desc:'Members finish a class and walk straight to your bar. Açaí bowls become the ritual. We supply the fruit that turns your counter into a daily post-workout habit — and a recurring revenue stream.', mkt_1_tag:'High-frequency revenue →',
+                mkt_2_title:'Sports Nutrition Retail', mkt_2_desc:"Your customers already trust your brand. Adding real recovery nutrition deepens it. Private label açaí under your identity — our supply chain, your margin, your athletes' loyalty.", mkt_2_tag:'White-label available →',
+                mkt_3_title:'Health Food Chains & Cafés', mkt_3_desc:'Health-conscious customers read every label. When they see nothing but real açaí, you own the shelf. Premium positioning without premium complexity.', mkt_3_tag:'Premium positioning →',
+                prf_label:'The numbers behind the ritual',
+                prf_h:'Açaí carries 10× more<br>antioxidants than blueberry.<br><span class="text-white/[0.22]">Your athletes already know this.</span>',
+                prf_1_lbl:'Recovery window', prf_1_sub:'post-workout',
+                prf_2_lbl:'Antioxidant capacity', prf_2_sub:'vs blueberry',
+                prf_3_lbl:'Added sugars', prf_3_sub:'zero additives',
+                prf_4_lbl:'B2B partners', prf_4_sub:'worldwide',
+                ct_label:'Get in touch', ct_h:'Stock the<br>real thing.',
+                ct_body:"Our team responds within 24 hours with pricing, product specs, and a sample program — so your athletes get the real fuel they're looking for.",
+                ct_ships:'Brazil — Ships worldwide',
+                fm_first:'First Name', fm_first_ph:'John', fm_last:'Last Name', fm_last_ph:'Smith',
+                fm_company:'Company', fm_company_ph:'Your Company Ltd.', fm_email:'Business Email',
+                fm_country:'Country', fm_type:'Business Type', fm_msg:'Message', fm_msg_ph:'Tell us about your business and volume needs...',
+                fm_select:'Select', fm_other:'Other',
+                fm_t1:'Distributor / Importer', fm_t2:'Retail Chain', fm_t3:'Restaurant / Café', fm_t4:'Juice Bar', fm_t5:'Private Label',
+                fm_privacy:'I agree to the <a href="#" class="underline hover:text-white/60 transition">Privacy Policy</a> and consent to being contacted by NativeForest.',
+                fm_submit:'Send Request', fm_success:"Message sent — we'll be in touch within 24h.",
+                ft_tagline:'Real fruit. Zero compromise. Straight from the tree to your business.', ft_products:'Products',
+                nav_products:'Products', nav_b2b:'B2B',
+                prod_label:'Our Products', prod_h1:'Three products.', prod_h2:'Infinite applications.',
+                prod_1_name:'Pure Açaí Pulp', prod_1_desc:"The fruit in its most authentic form. No added sugar, no guaraná, no dilution. Clean enough for athletes who read every label.",
+                prod_2_name:'Açaí + Guaraná', prod_2_desc:"Brazil's original energy combination. Natural caffeine from guaraná without the crash — built for endurance athletes and pre-workout fuel.",
+                prod_3_name:'Açaí + Banana', prod_3_desc:'Potassium meets polyphenols. Natural sweetness from ripe banana, no added sugar needed. The crowd favourite for smoothie bars and juice counters worldwide.',
+                prod_format_lbl:'Available formats', prod_fmt_bag:'Bags', prod_fmt_aseptic:'Aseptic Pack',
+                prod_cta:'Request Samples & Pricing',
+                b2b_label:'Import · Logistics · Partnership', b2b_h1:'Built for', b2b_h2:'global scale.',
+                b2b_body:'From minimum orders to full container shipments — we handle cold chain logistics, export documentation, and private label production so you can focus on selling.',
+                b2b_1_lbl:'Minimum Order', b2b_1_sub:'kg / order',
+                b2b_2_lbl:'Lead Time', b2b_2_sub:'business days',
+                b2b_3_lbl:'Cold Chain', b2b_3_sub:'°C guaranteed',
+                b2b_4_lbl:'Destinations', b2b_4_sub:'countries',
+                b2b_step1_title:'Contact & Sample', b2b_step1_desc:'Fill out the form below. We ship product samples within 5 business days with full technical specs, certifications, and pricing sheets.',
+                b2b_step2_title:'Agreement & Label', b2b_step2_desc:"We finalize volumes, packaging, and private label artwork. Export documentation is prepared to your country's import regulations.",
+                b2b_step3_title:'Ship & Scale', b2b_step3_desc:'Full cold-chain shipment with real-time tracking. We stay on-call for reorders, seasonal planning, and market expansion into new territories.',
+                fm_whatsapp:'WhatsApp', fm_whatsapp_ph:'+1 (555) 000-0000',
+                fm_volume:'Estimated Volume', fm_product:'Product Interest',
+                fm_v1:'Under 100 kg', fm_v2:'100 – 500 kg', fm_v3:'500 kg – 1 t', fm_v4:'1 t – 5 t', fm_v5:'5 t+',
+                fm_p1:'Pure Açaí Pulp', fm_p2:'Açaí + Guaraná', fm_p3:'Açaí + Banana', fm_p_all:'All Products',
+                ck_text:'We use cookies to improve your experience. By continuing, you agree to our <a href="#" class="underline hover:text-white/60 transition">Cookie Policy</a> and <a href="#" class="underline hover:text-white/60 transition">Privacy Policy</a>. LGPD / GDPR compliant.',
+                ck_accept:'Accept', ck_decline:'Decline',
+            },
+            pt: {
+                nav_about:'Sobre', nav_why:'Por Que Nós', nav_contact:'Contato', nav_cta:'Seja Parceiro',
+                hero_label:'B2B · Exportação · Marca Própria',
+                hero_h1:'Dá para sentir<br>que é fruta de verdade.',
+                hero_body:'Colhemos. Congelamos. Entregamos. Zero compromissos entre a árvore e o seu negócio.',
+                hero_cta:'QUERO SER PARCEIRO', hero_learn:'Saiba mais',
+                stats_strike:'conservantes, açúcares e essências', stats_real:'fruta de verdade',
+                stats_bold:'Entregamos o que realmente importa:', stats_light:'fruta. Só isso.',
+                win_label:'Pós-Treino · Recuperação Metabólica · B2B',
+                win_sub:'MINUTOS. ESSA É A JANELA.',
+                win_h1:'Após o treino, o glicogênio está zerado.',
+                win_h2:'O que o atleta come a seguir muda tudo.',
+                win_body:'Você não vende só açaí. Você vende a janela de 30 minutos. Tenha o produto que torna a recuperação real possível — e vire o destino do atleta após cada sessão.',
+                win_s1_lbl:'Antocianinas', win_s1_unit:'mg / 100g', win_s1_desc:'Reduz DOMS. O atleta sente a diferença até de manhã.',
+                win_s2_lbl:'Carboidratos Naturais', win_s2_unit:'g / 100g', win_s2_desc:'Síntese limpa de glicogênio. Sem pico.',
+                win_s3_lbl:'Aditivos', win_s3_unit:'nenhum', win_s3_desc:'Atletas leem os rótulos. Este não tem nada a esconder.',
+                bkd_label:'O que tem em cada porção',
+                bkd_1_name:'ANTOCIANINAS', bkd_1_spec:'1.000mg / 100g', bkd_1_desc:'Polifenol anti-inflamatório. Reduz DOMS pós-treino. O atleta sente a diferença de manhã — e volta por isso.',
+                bkd_2_name:'CARBOIDRATOS', bkd_2_spec:'15g / 100g', bkd_2_desc:'Complexo de frutose + glicose. Reposição limpa de glicogênio dentro da janela de 30 minutos. Sem pico, sem queda.',
+                bkd_3_name:'ZERO ADITIVOS', bkd_3_spec:'nenhum · rótulo limpo', bkd_3_desc:'Atletas leem cada rótulo. Quando veem só açaí, confiam na sua marca. Essa confiança se multiplica em cada recompra.',
+                mkt_label:'A oportunidade B2B', mkt_h1:'Os seus clientes já', mkt_h2:'são atletas.', mkt_h3:'Dê a eles o que estão treinando para merecer.',
+                mkt_1_title:'Academias & Barras de CrossFit', mkt_1_desc:'Os alunos terminam a aula e vão direto ao seu bar. O bowl de açaí vira o ritual. Fornecemos a fruta que transforma o seu balcão em hábito pós-treino — e em receita recorrente.', mkt_1_tag:'Alta frequência e recorrência →',
+                mkt_2_title:'Varejo de Nutrição Esportiva', mkt_2_desc:'Seus clientes já confiam na sua marca. Adicionar nutrição de recuperação real aprofunda essa confiança. Açaí com marca própria sob a sua identidade — nossa cadeia, sua margem.', mkt_2_tag:'Disponível em marca própria →',
+                mkt_3_title:'Redes de Alimentação Saudável', mkt_3_desc:'Clientes conscientes leem cada rótulo. Quando veem só açaí, você domina a gôndola. Posicionamento premium sem complexidade premium.', mkt_3_tag:'Posicionamento premium →',
+                prf_label:'Os números por trás do ritual',
+                prf_h:'O açaí tem 10× mais<br>antioxidantes que o mirtilo.<br><span class="text-white/[0.22]">Seus atletas já sabem disso.</span>',
+                prf_1_lbl:'Janela de recuperação', prf_1_sub:'pós-treino',
+                prf_2_lbl:'Capacidade antioxidante', prf_2_sub:'vs mirtilo',
+                prf_3_lbl:'Açúcares adicionados', prf_3_sub:'zero aditivos',
+                prf_4_lbl:'Parceiros B2B', prf_4_sub:'no mundo',
+                ct_label:'Entre em contato', ct_h:'Tenha o<br>produto real.',
+                ct_body:'Nossa equipe responde em 24 horas com preços, especificações e um programa de amostras — para que seus atletas tenham o combustível real que procuram.',
+                ct_ships:'Brasil — Enviamos para todo o mundo',
+                fm_first:'Nome', fm_first_ph:'João', fm_last:'Sobrenome', fm_last_ph:'Silva',
+                fm_company:'Empresa', fm_company_ph:'Sua Empresa Ltda.', fm_email:'E-mail Comercial',
+                fm_country:'País', fm_type:'Tipo de Negócio', fm_msg:'Mensagem', fm_msg_ph:'Fale sobre seu negócio e suas necessidades de volume...',
+                fm_select:'Selecionar', fm_other:'Outro',
+                fm_t1:'Distribuidor / Importador', fm_t2:'Rede de Varejo', fm_t3:'Restaurante / Café', fm_t4:'Casa de Sucos', fm_t5:'Marca Própria',
+                fm_privacy:'Concordo com a <a href="#" class="underline hover:text-white/60 transition">Política de Privacidade</a> e consinto em ser contatado pela NativeForest.',
+                fm_submit:'Enviar Solicitação', fm_success:'Mensagem enviada — entraremos em contato em até 24h.',
+                ft_tagline:'Fruta de verdade. Zero compromisso. Da árvore ao seu negócio.', ft_products:'Produtos',
+                nav_products:'Produtos', nav_b2b:'B2B',
+                prod_label:'Nossos Produtos', prod_h1:'Três produtos.', prod_h2:'Infinitas aplicações.',
+                prod_1_name:'Polpa de Açaí Puro', prod_1_desc:'A fruta na sua forma mais autêntica. Sem açúcar adicionado, sem guaraná, sem diluição. Limpo o suficiente para atletas que leem cada rótulo.',
+                prod_2_name:'Açaí + Guaraná', prod_2_desc:'A combinação energética original do Brasil. Cafeína natural do guaraná sem o crash — feito para atletas de endurance e pré-treino.',
+                prod_3_name:'Açaí + Banana', prod_3_desc:'Potássio encontra polifenóis. Doçura natural da banana madura, sem açúcar adicionado. O favorito do público para smoothie bars e casas de suco.',
+                prod_format_lbl:'Formatos disponíveis', prod_fmt_bag:'Bags', prod_fmt_aseptic:'Envase Asséptico',
+                prod_cta:'Solicitar Amostras e Preços',
+                b2b_label:'Importação · Logística · Parceria', b2b_h1:'Projetado para', b2b_h2:'escala global.',
+                b2b_body:'De pedidos mínimos a embarques completos — cuidamos da logística da cadeia fria, documentação de exportação e produção de marca própria para que você foque em vender.',
+                b2b_1_lbl:'Pedido Mínimo', b2b_1_sub:'kg / pedido',
+                b2b_2_lbl:'Prazo de Entrega', b2b_2_sub:'dias úteis',
+                b2b_3_lbl:'Cadeia Fria', b2b_3_sub:'°C garantido',
+                b2b_4_lbl:'Destinos', b2b_4_sub:'países',
+                b2b_step1_title:'Contato e Amostra', b2b_step1_desc:'Preencha o formulário abaixo. Enviamos amostras em até 5 dias úteis com especificações técnicas completas, certificações e tabela de preços.',
+                b2b_step2_title:'Acordo e Rótulo', b2b_step2_desc:'Finalizamos volumes, embalagem e arte da marca própria. Documentação de exportação preparada conforme a regulamentação de importação do seu país.',
+                b2b_step3_title:'Envio e Crescimento', b2b_step3_desc:'Embarque em cadeia fria completa com rastreamento em tempo real. Disponíveis para reordens, planejamento sazonal e expansão para novos mercados.',
+                fm_whatsapp:'WhatsApp', fm_whatsapp_ph:'+55 (11) 00000-0000',
+                fm_volume:'Volume Estimado', fm_product:'Produto de Interesse',
+                fm_v1:'Menos de 100 kg', fm_v2:'100 – 500 kg', fm_v3:'500 kg – 1 t', fm_v4:'1 t – 5 t', fm_v5:'5 t+',
+                fm_p1:'Polpa de Açaí Puro', fm_p2:'Açaí + Guaraná', fm_p3:'Açaí + Banana', fm_p_all:'Todos os Produtos',
+                ck_text:'Utilizamos cookies para melhorar a sua experiência. Ao continuar, você concorda com nossa <a href="#" class="underline hover:text-white/60 transition">Política de Cookies</a> e <a href="#" class="underline hover:text-white/60 transition">Política de Privacidade</a>. Conformidade LGPD / GDPR.',
+                ck_accept:'Aceitar', ck_decline:'Recusar',
+            },
+            es: {
+                nav_about:'Nosotros', nav_why:'Por Qué Nosotros', nav_contact:'Contacto', nav_cta:'Ser Socio',
+                hero_label:'B2B · Exportación · Marca Propia',
+                hero_h1:'Puedes sentir<br>que es fruta real.',
+                hero_body:'Cosechamos. Congelamos. Entregamos. Cero compromisos entre el árbol y tu negocio.',
+                hero_cta:'QUIERO SER SOCIO', hero_learn:'Saber más',
+                stats_strike:'conservantes, azúcares y esencias', stats_real:'fruta real',
+                stats_bold:'Entregamos lo que realmente importa:', stats_light:'fruta. Solo eso.',
+                win_label:'Post-Entrenamiento · Recuperación Metabólica · B2B',
+                win_sub:'MINUTOS. ESA ES TU VENTANA.',
+                win_h1:'Tras el entrenamiento, el glucógeno está agotado.',
+                win_h2:'Lo que el atleta come después lo cambia todo.',
+                win_body:'No vendes solo açaí. Vendes la ventana de 30 minutos. Ten el producto que hace posible la recuperación real — y conviértete en el destino del atleta después de cada sesión.',
+                win_s1_lbl:'Antocianinas', win_s1_unit:'mg / 100g', win_s1_desc:'Reduce el DOMS. Los atletas lo notan por la mañana.',
+                win_s2_lbl:'Carbohidratos Naturales', win_s2_unit:'g / 100g', win_s2_desc:'Síntesis limpia de glucógeno. Sin pico de insulina.',
+                win_s3_lbl:'Aditivos', win_s3_unit:'ninguno', win_s3_desc:'Los atletas leen las etiquetas. Esta no tiene nada que ocultar.',
+                bkd_label:'Lo que hay en cada porción',
+                bkd_1_name:'ANTOCIANINAS', bkd_1_spec:'1.000mg / 100g', bkd_1_desc:'Polifenol antiinflamatorio. Reduce el DOMS post-entrenamiento. Los atletas sienten la diferencia por la mañana — y vuelven por eso.',
+                bkd_2_name:'CARBOHIDRATOS', bkd_2_spec:'15g / 100g', bkd_2_desc:'Complejo de fructosa + glucosa. Reposición limpia de glucógeno dentro de la ventana de 30 minutos. Sin pico, sin caída.',
+                bkd_3_name:'CERO ADITIVOS', bkd_3_spec:'ninguno · etiqueta limpia', bkd_3_desc:'Los atletas leen cada etiqueta. Cuando ven solo açaí, confían en tu marca. Esa confianza se convierte en cada recompra.',
+                mkt_label:'La oportunidad B2B', mkt_h1:'Tus clientes ya', mkt_h2:'son atletas.', mkt_h3:'Dales lo que están entrenando para merecer.',
+                mkt_1_title:'Gimnasios & Barras de CrossFit', mkt_1_desc:'Los miembros terminan la clase y van directo a tu barra. Los bowls de açaí se convierten en el ritual. Suministramos la fruta que convierte tu mostrador en hábito post-entrenamiento — y en ingresos recurrentes.', mkt_1_tag:'Alta frecuencia y recurrencia →',
+                mkt_2_title:'Venta al por Menor de Nutrición Deportiva', mkt_2_desc:'Tus clientes ya confían en tu marca. Agregar nutrición de recuperación real profundiza esa confianza. Açaí con marca propia bajo tu identidad — nuestra cadena, tu margen.', mkt_2_tag:'Disponible en marca propia →',
+                mkt_3_title:'Cadenas de Alimentación Saludable', mkt_3_desc:'Los clientes conscientes leen cada etiqueta. Cuando ven solo açaí, dominas el estante. Posicionamiento premium sin complejidad premium.', mkt_3_tag:'Posicionamiento premium →',
+                prf_label:'Los números detrás del ritual',
+                prf_h:'El açaí tiene 10× más<br>antioxidantes que el arándano.<br><span class="text-white/[0.22]">Tus atletas ya lo saben.</span>',
+                prf_1_lbl:'Ventana de recuperación', prf_1_sub:'post-entrenamiento',
+                prf_2_lbl:'Capacidad antioxidante', prf_2_sub:'vs arándano',
+                prf_3_lbl:'Azúcares añadidos', prf_3_sub:'cero aditivos',
+                prf_4_lbl:'Socios B2B', prf_4_sub:'en el mundo',
+                ct_label:'Contáctanos', ct_h:'Ten el<br>producto real.',
+                ct_body:'Nuestro equipo responde en 24 horas con precios, especificaciones y un programa de muestras — para que tus atletas tengan el combustible real que buscan.',
+                ct_ships:'Brasil — Enviamos a todo el mundo',
+                fm_first:'Nombre', fm_first_ph:'Juan', fm_last:'Apellido', fm_last_ph:'García',
+                fm_company:'Empresa', fm_company_ph:'Tu Empresa S.A.', fm_email:'Correo Comercial',
+                fm_country:'País', fm_type:'Tipo de Negocio', fm_msg:'Mensaje', fm_msg_ph:'Cuéntanos sobre tu negocio y necesidades de volumen...',
+                fm_select:'Seleccionar', fm_other:'Otro',
+                fm_t1:'Distribuidor / Importador', fm_t2:'Cadena de Retail', fm_t3:'Restaurante / Café', fm_t4:'Bar de Jugos', fm_t5:'Marca Propia',
+                fm_privacy:'Acepto la <a href="#" class="underline hover:text-white/60 transition">Política de Privacidad</a> y consiento ser contactado por NativeForest.',
+                fm_submit:'Enviar Solicitud', fm_success:'Mensaje enviado — te contactaremos en 24h.',
+                ft_tagline:'Fruta real. Cero compromiso. Del árbol a tu negocio.', ft_products:'Productos',
+                nav_products:'Productos', nav_b2b:'B2B',
+                prod_label:'Nuestros Productos', prod_h1:'Tres productos.', prod_h2:'Infinitas aplicaciones.',
+                prod_1_name:'Pulpa de Açaí Pura', prod_1_desc:'La fruta en su forma más auténtica. Sin azúcar añadida, sin guaraná, sin dilución. Limpia para los atletas que leen cada etiqueta.',
+                prod_2_name:'Açaí + Guaraná', prod_2_desc:'La combinación energética original de Brasil. Cafeína natural del guaraná sin el bajón — ideal para atletas de resistencia y pre-entrenamiento.',
+                prod_3_name:'Açaí + Banana', prod_3_desc:'El potasio se encuentra con los polifenoles. Dulzura natural del plátano maduro, sin azúcar añadida. El favorito del público para smoothie bars y bares de jugos.',
+                prod_format_lbl:'Formatos disponibles', prod_fmt_bag:'Bags', prod_fmt_aseptic:'Envase Aséptico',
+                prod_cta:'Solicitar Muestras y Precios',
+                b2b_label:'Importación · Logística · Alianza', b2b_h1:'Diseñado para', b2b_h2:'escala global.',
+                b2b_body:'Desde pedidos mínimos hasta embarques completos — nos encargamos de la logística de cadena fría, documentación de exportación y producción de marca propia para que te concentres en vender.',
+                b2b_1_lbl:'Pedido Mínimo', b2b_1_sub:'kg / pedido',
+                b2b_2_lbl:'Tiempo de Entrega', b2b_2_sub:'días hábiles',
+                b2b_3_lbl:'Cadena Fría', b2b_3_sub:'°C garantizado',
+                b2b_4_lbl:'Destinos', b2b_4_sub:'países',
+                b2b_step1_title:'Contacto y Muestra', b2b_step1_desc:'Rellena el formulario. Enviamos muestras en 5 días hábiles con especificaciones técnicas completas, certificaciones y lista de precios.',
+                b2b_step2_title:'Acuerdo y Etiqueta', b2b_step2_desc:'Finalizamos volúmenes, packaging y artes de marca propia. Documentación de exportación preparada según la normativa de importación de tu país.',
+                b2b_step3_title:'Envío y Escala', b2b_step3_desc:'Embarque en cadena fría completa con seguimiento en tiempo real. Disponibles para reórdenes, planificación estacional y expansión a nuevos mercados.',
+                fm_whatsapp:'WhatsApp', fm_whatsapp_ph:'+1 (555) 000-0000',
+                fm_volume:'Volumen Estimado', fm_product:'Producto de Interés',
+                fm_v1:'Menos de 100 kg', fm_v2:'100 – 500 kg', fm_v3:'500 kg – 1 t', fm_v4:'1 t – 5 t', fm_v5:'5 t+',
+                fm_p1:'Pulpa de Açaí Pura', fm_p2:'Açaí + Guaraná', fm_p3:'Açaí + Banana', fm_p_all:'Todos los Productos',
+                ck_text:'Usamos cookies para mejorar tu experiencia. Al continuar, aceptas nuestra <a href="#" class="underline hover:text-white/60 transition">Política de Cookies</a> y <a href="#" class="underline hover:text-white/60 transition">Política de Privacidad</a>. Cumplimiento LGPD / GDPR.',
+                ck_accept:'Aceptar', ck_decline:'Rechazar',
+            }
+        };
+
+        const langFlags = { en:'🇺🇸', pt:'🇧🇷', es:'🇪🇸' };
+        let currentLang = 'en';
+
+        function setLanguage(lang) {
+            if (!i18n[lang]) return;
+            currentLang = lang;
+            const t = i18n[lang];
+
+            // Text content
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.dataset.i18n;
+                if (t[key] !== undefined) el.textContent = t[key];
+            });
+
+            // HTML content (elements with <br>, <span>, <a> etc)
+            document.querySelectorAll('[data-i18n-html]').forEach(el => {
+                const key = el.dataset.i18nHtml;
+                if (t[key] !== undefined) el.innerHTML = t[key];
+            });
+
+            // Placeholder attributes
+            document.querySelectorAll('[data-i18n-ph]').forEach(el => {
+                const key = el.dataset.i18nPh;
+                if (t[key] !== undefined) el.placeholder = t[key];
+            });
+
+            // Update flag display
+            document.getElementById('lang-flag').textContent = langFlags[lang];
+
+            // Highlight active option
+            document.querySelectorAll('.lang-opt').forEach(btn => {
+                btn.classList.toggle('text-white', btn.dataset.lang === lang);
+                btn.classList.toggle('text-white/50', btn.dataset.lang !== lang);
+            });
+
+            // Close menu
+            document.getElementById('lang-menu').classList.add('hidden');
+        }
+
+        /* ── Init language on load ── */
+        setLanguage('en');
+
+        /* ── Cookie consent ── */
+        function acceptCookies() {
+            localStorage.setItem('nf_cookie_consent', 'accepted');
+            document.getElementById('cookie-banner').style.display = 'none';
+        }
+        function declineCookies() {
+            localStorage.setItem('nf_cookie_consent', 'declined');
+            document.getElementById('cookie-banner').style.display = 'none';
+        }
+        if (localStorage.getItem('nf_cookie_consent')) {
+            document.getElementById('cookie-banner').style.display = 'none';
+        }
+
+        /* ── Language picker toggle ── */
+        document.getElementById('lang-btn').addEventListener('click', e => {
+            e.stopPropagation();
+            document.getElementById('lang-menu').classList.toggle('hidden');
+        });
+        document.addEventListener('click', () => {
+            document.getElementById('lang-menu').classList.add('hidden');
+        });
+    </script>
+</body>
+</html>
